@@ -1,0 +1,18 @@
+import 'package:flutter/material.dart';
+
+class ColorTools{
+
+  //The grey family
+  static const Color primaryGrey = Color(0xFF00FFFF);
+  static  Color lightGrey= Colors.grey.withOpacity(0.5);
+
+//   The Button Text
+ static const Color primary = Color(0xFF0072CE);
+ static const Color defaultBtn = Color(0xFFE6F1FA);
+ static const Color buttonHover = Color(0xFF4DA3E6);
+ static const Color gradientColor = Color(0xFFF7F9FC);
+ static const Color foreColor = Color(0xFFFFFFFF);
+ static const Color scaffoldBg = Color(0xFFF7F9FC);
+}
+
+
