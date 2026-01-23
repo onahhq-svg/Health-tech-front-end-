@@ -28,5 +28,9 @@ class DetailsViewModel  extends ChangeNotifier{
   void saveDetails(){
     // Save details logic here
   }
+  void skip(BuildContext context){
+    Navigator.pushReplacementNamed(context, '/SignIn');
+    notifyListeners();
+  }
 
 }

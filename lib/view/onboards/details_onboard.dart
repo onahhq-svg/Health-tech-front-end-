@@ -14,21 +14,11 @@ class DetailsOnboard extends StatefulWidget {
 }
 
 class _DetailsOnboardState extends State<DetailsOnboard> {
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-
-    // SystemChrome.setEnabledSystemUIMode(
-    //   SystemUiMode.manual,
-    //   overlays: [SystemUiOverlay.bottom]
-    // );
-  }
 
   @override
   Widget build(BuildContext context) {
-    DetailsViewModel detailsView = DetailsViewModel();
-    
+
+    final dtView = context.watch<DetailsViewModel>();
 
     return Scaffold(
       backgroundColor: ColorTools.scaffoldBg,
@@ -51,16 +41,16 @@ class _DetailsOnboardState extends State<DetailsOnboard> {
                   Text(AppText.ageTitle, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),),
                   Text(AppText.ageSubtitle),
                   SizedBox(height: 15),
-                  ...detailsView.ageRanges
+                  ...dtView.ageRanges
                       .map((range) => AgeRange(value: range))
-                      .toList(),
+                      ,
                   SizedBox(height: 15),
                   Text(AppText.genderTitle, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),),
                   Text(AppText.genderSub),
                   SizedBox(height: 15),
-                  ...detailsView.genderRanges
+                  ...dtView.genderRanges
                       .map((range) => GenderRange(value: range))
-                      .toList(),
+                      ,
               
                   SizedBox(height: 10),
                  
@@ -77,7 +67,7 @@ class _DetailsOnboardState extends State<DetailsOnboard> {
                   ),
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/signIn');
+                     dtView.skip(context);
                     },
                     child: Text(
                       AppText.skip,

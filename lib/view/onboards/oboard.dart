@@ -42,6 +42,7 @@ class OnboardPage extends StatelessWidget {
                         ],
                      ),
                    ),
+                   //Change Page Control Container
                    Row(
                        mainAxisAlignment: MainAxisAlignment.center,
                        children: List.generate(3, (index) {
@@ -63,7 +64,13 @@ class OnboardPage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  TextButton(onPressed: (){}, child: Text("Skip", style: TextStyle(color: Colors.blue),)),
+
+                  //Skip Button
+                  TextButton(onPressed: (){
+                    adsView.skip(context); // Skip from the ads_view_model file
+                  }, child: Text("Skip", style: TextStyle(color: Colors.blue),)),
+
+                  //Next Button
                   ElevatedButton(onPressed: (){
                     // context.read<AdsViewModel>().currentIndex();
                     adsView.nextPage(context);

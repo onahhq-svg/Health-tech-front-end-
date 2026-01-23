@@ -20,7 +20,7 @@ class SignInScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: ColorTools.scaffoldBg,
       body: SafeArea(
-        // Gradient Background
+        top: false,
         child: GradientCont(
           alignment: Alignment.topRight,
           child: SingleChildScrollView(
@@ -32,7 +32,7 @@ class SignInScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       const Image(image: AssetImage("Assets/logo/blueLogo.png"), height: 100),
-                      const SizedBox(height: 15),
+                      const SizedBox(height: 5),
                       Text(
                         AppText.accountTitle,
                         style: const TextStyle(
@@ -43,9 +43,9 @@ class SignInScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         AppText.accountSub,
-                        style: TextStyle(color: Colors.black12),
+                        style: TextStyle(color: Colors.black38),
                       ),
-                      SizedBox(height: 10),
+                      SizedBox(height: 5),
                     ],
                   ),
                 ),

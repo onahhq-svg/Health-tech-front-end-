@@ -20,6 +20,7 @@ class LoginInScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
+        top: false,
         child: GradientCont(
            alignment: Alignment.topCenter,
         child: SingleChildScrollView(
@@ -41,7 +42,7 @@ class LoginInScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         AppText.welSub,
-                        style: TextStyle(color: const Color.fromARGB(255, 30, 32, 153)),
+                        style: TextStyle(color: Colors.black38),
                       ),
                       SizedBox(height: 40),
                     ],

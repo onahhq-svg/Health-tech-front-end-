@@ -18,102 +18,105 @@ class ResetPass extends StatelessWidget {
     final p = context.watch<ResetPassViewModel>();
 
     return Scaffold(
-      body: GradientCont(
-        alignment: Alignment.topRight,
-        focalAlignment: Alignment.topCenter,
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(15, 30, 15, 24),
-          child: Column(
-            children: [
-              //Top section of the page
-              Image(image: AssetImage("Assets/logo/blueLogo.png"), height: 100),
-              SizedBox(height: 20.0),
-              const Text(
-                "Reset Your Password",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 30,
-                  // fontFamily: 'Poppins',
+      body: SafeArea(
+        top: false,
+        child: GradientCont(
+          alignment: Alignment.topRight,
+          focalAlignment: Alignment.topCenter,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(15, 30, 15, 24),
+            child: Column(
+              children: [
+                //Top section of the page
+                Image(image: AssetImage("Assets/logo/blueLogo.png"), height: 100),
+                SizedBox(height: 20.0),
+                const Text(
+                  "Reset Your Password",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 30,
+                    // fontFamily: 'Poppins',
+                  ),
                 ),
-              ),
-              SizedBox(
-                width: 250,
-                child: const Text(
-                  "Enter the email associated with your account", textAlign: TextAlign.center,
-                  style: TextStyle(fontWeight: FontWeight.w400, fontSize: 15.0),
+                SizedBox(
+                  width: 250,
+                  child: const Text(
+                    "Enter the email associated with your account", textAlign: TextAlign.center,
+                    style: TextStyle(fontWeight: FontWeight.w400, fontSize: 15.0, color: Colors.black38),
+                  ),
                 ),
-              ),
-              
-              const SizedBox(height: 30.0),
-              // Ene of the top section
 
-              //body section
-              // Curve box column
-              CurveBox(
-                all: 0,
-                borderWidth: 1.0,
-                borderColor: Colors.blue.shade50,
-                height: 350,
-                paddingAll: 8.0,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const SizedBox(height: 25.0),
-                    // Email field
-                    Text(AppText.emailText),
-                    SizedBox(height: 5),
-                    _inputField(
-                      controller: p.accMailCtrl,
-                      hint: "sample@gmail.com",
-                    ),
-                    SizedBox(height: 10),
-                    Text(AppText.passMessage),
-                    const SizedBox(height: 30),
-                
-                    // Reset password button
-                    MButton(
-                      onPress: () {
-                        Navigator.pushNamed(context, '/newpass');
-                      },
-                      label: 'Reset Password',
-                      color: ColorTools.defaultBtn,
-                      textColor: Colors.black,
-                    ),
-                    //Back to login button
-                    TextButton(
-                      onPressed: () {},
-                      child: Text(
-                        "Back to Login",
-                        style: TextStyle(color: ColorTools.primary),
+                const SizedBox(height: 30.0),
+                // Ene of the top section
+
+                //body section
+                // Curve box column
+                CurveBox(
+                  all: 0,
+                  borderWidth: 1.0,
+                  borderColor: Colors.blue.shade50,
+                  height: 350,
+                  paddingAll: 8.0,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: 25.0),
+                      // Email field
+                      Text(AppText.emailText, style: TextStyle(fontWeight: FontWeight.bold),),
+                      SizedBox(height: 5),
+                      _inputField(
+                        controller: p.accMailCtrl,
+                        hint: "sample@gmail.com",
                       ),
-                    ),
-                    SizedBox(height: 10),
-                    //Not registered? Sign up button
-                    Text.rich(
-                      textAlign: TextAlign.center,
-                      TextSpan(
-                        text: AppText.rememberPass,
-                        children: [
-                          TextSpan(
-                            text: "Sign in",
-                            style: TextStyle(
-                              color: Colors.blue,
-                              decoration: TextDecoration.underline,
+                      SizedBox(height: 15),
+                      Text(AppText.passMessage),
+                      const SizedBox(height: 30),
+
+                      // Reset password button
+                      MButton(
+                        onPress: () {
+                          Navigator.pushNamed(context, '/newpass');
+                        },
+                        label: 'Reset Password',
+                        color: ColorTools.defaultBtn,
+                        textColor: Colors.black,
+                      ),
+                      //Back to login button
+                      TextButton(
+                        onPressed: () {},
+                        child: Text(
+                          "Back to Login",
+                          style: TextStyle(color: ColorTools.primary),
+                        ),
+                      ),
+                      SizedBox(height: 10),
+                      //Not registered? Sign up button
+                      Text.rich(
+                        textAlign: TextAlign.center,
+                        TextSpan(
+                          text: AppText.rememberPass,
+                          children: [
+                            TextSpan(
+                              text: "Sign in",
+                              style: TextStyle(
+                                color: Colors.blue,
+                                decoration: TextDecoration.underline,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  Navigator.popAndPushNamed(context, '/signIn');
+                                },
                             ),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () {
-                                Navigator.popAndPushNamed(context, '/signIn');
-                              },
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                     SizedBox(height: 10),
-                  ],
+                       SizedBox(height: 10),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:leli/app.dart';
 import 'package:leli/viewModel/AuthViewModel/login_view_model.dart';
 import 'package:leli/viewModel/onboardsModel/ads_view_model.dart';
@@ -13,6 +14,14 @@ import 'viewModel/AuthViewModel/otp_view_model.dart';
 void main() {
 
   WidgetsFlutterBinding.ensureInitialized();
+
+  SystemChrome.setSystemUIOverlayStyle(
+    SystemUiOverlayStyle(
+      statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
+      statusBarColor: Colors.transparent,
+    )
+  );
 
   runApp( MultiProvider(
     providers: providers,

@@ -15,7 +15,7 @@ class GradientCont extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: double.infinity,
-       padding: const EdgeInsets.only(top: 30),
+       padding: const EdgeInsets.only(top: 20),
           decoration: BoxDecoration(
                   gradient: RadialGradient(colors: [
                     Colors.blue.shade300,
