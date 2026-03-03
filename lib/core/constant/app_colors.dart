@@ -13,6 +13,7 @@ class ColorTools{
  static const Color gradientColor = Color(0xFFF7F9FC);
  static const Color foreColor = Color(0xFFFFFFFF);
  static const Color scaffoldBg = Color(0xFFF7F9FC);
+ static const Color darkBg = Color(0xFFF7F9FC);
 }
 
 

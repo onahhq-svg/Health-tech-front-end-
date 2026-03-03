@@ -1,6 +1,7 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:leli/config/routes/app_routes.dart';
 
 class AdsViewModel extends ChangeNotifier{
 
@@ -18,13 +19,13 @@ class AdsViewModel extends ChangeNotifier{
     if(_currentIndex < 2){
       pageControl.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
     }else{
-      Navigator.pushReplacementNamed(context, '/detailsOnboard');
+      Navigator.pushReplacementNamed(context, AppRoutes.detOnboard);
     }
     notifyListeners();
   }
 
   void skip(BuildContext context){
-    Navigator.pushReplacementNamed(context, '/detailsOnboard');
+    Navigator.pushReplacementNamed(context, AppRoutes.detOnboard);
     notifyListeners();
   }
 

@@ -1,6 +1,7 @@
 
 
 import 'package:flutter/widgets.dart';
+import 'package:leli/config/routes/app_routes.dart';
 
 import '../../core/constant/strings.dart';
 
@@ -29,7 +30,7 @@ class DetailsViewModel  extends ChangeNotifier{
     // Save details logic here
   }
   void skip(BuildContext context){
-    Navigator.pushReplacementNamed(context, '/SignIn');
+    Navigator.pushReplacementNamed(context, AppRoutes.signUp);
     notifyListeners();
   }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:leli/config/routes/app_routes.dart';
 
 import '../../core/constant/app_colors.dart';
 
@@ -19,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive, overlays: [SystemUiOverlay.bottom]);
 
     Future.delayed(Duration(seconds: 3), (){
-      Navigator.popAndPushNamed(context, '/onboard');
+      Navigator.popAndPushNamed(context, AppRoutes.onboard);
     });
   }
 

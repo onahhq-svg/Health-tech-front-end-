@@ -66,7 +66,7 @@ class AppText{
   static String verifyTitle = "Verify your new account";
   static String verifySub = "Enter the 6-digit code sent to your"; 
   static String verifyCont = "We have sent verification code to your email"; 
-  static String mailSam = "You can check your inbox and send"; 
+  static String mailSam = "You can check your inbox"; 
   static String mailcont = "enter the number in the box below."; 
   static String resend = "Resend ";
   static String noCode = "Didn't receive any code? ";
@@ -81,5 +81,8 @@ class AppText{
   static String rememberPass = "Remember your password?";
   static String otherPass= "Choose a strong password to secure your account";
   static String createNew = "Create New Password";
+
+
+  static const String smallLogo = "Assets/logo/blueLogo.png";
 
 }

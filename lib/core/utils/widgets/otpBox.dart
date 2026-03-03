@@ -16,13 +16,13 @@ class PinCodeBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return PinCodeTextField(
       controller: otpCtrl,
-      pinBoxWidth: 50,
-      pinBoxHeight: 35,
-      pinBoxOuterPadding: EdgeInsets.all(2.0),
+      pinBoxWidth: 40,
+      pinBoxHeight: 40,
+      pinBoxOuterPadding: EdgeInsets.all(5.0),
       defaultBorderColor: Colors.grey.withOpacity(0.5),
       pinBoxColor: Colors.white,
       pinBoxBorderWidth: 1.0,
-      autofocus: true,
+      autofocus: false,
       keyboardType: TextInputType.number,
       pinBoxRadius: 10.0,
       onDone: (val){},

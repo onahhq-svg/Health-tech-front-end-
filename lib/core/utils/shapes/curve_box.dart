@@ -23,13 +23,13 @@ class CurveBox extends StatelessWidget {
   final double? borderWidth;
   final Color? borderColor;
   final double? topRadius;
-  final double? paddingAll ;
+  final double paddingAll ;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: height,
-      padding: EdgeInsets.all(paddingAll!),
+      padding: EdgeInsets.all(paddingAll),
       width: double.infinity,
       margin: EdgeInsets.all(all),
       decoration: BoxDecoration(

@@ -6,12 +6,14 @@ class MButton extends StatelessWidget {
   final String label;
   final Color? color;
   final Color? textColor;
+  final bool loading;
   const MButton({
     super.key,
     required this.label,
     required this.onPress,
     this.color,
     this.textColor,
+    this.loading = false,
   });
   final VoidCallback onPress;
 
@@ -28,9 +30,19 @@ class MButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(10.0),
           ),
         ),
-        child: Text(
-          label,
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            SizedBox(width: 10),
+            Text(
+              label,
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500, color: loading? Colors.white :textColor),
+            ),
+            loading? SizedBox(
+              height: 20,
+              width: 20,
+              child: CircularProgressIndicator(color: ColorTools.buttonHover,)): SizedBox(width: 10,)
+          ],
         ),
       ),
     );

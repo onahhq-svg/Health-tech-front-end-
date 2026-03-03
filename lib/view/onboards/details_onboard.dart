@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:leli/config/routes/app_routes.dart';
 import 'package:leli/core/utils/widgets/mbtn.dart';
 import 'package:leli/viewModel/onboardsModel/detailsViewModel.dart';
 import 'package:provider/provider.dart';
@@ -23,58 +24,60 @@ class _DetailsOnboardState extends State<DetailsOnboard> {
     return Scaffold(
       backgroundColor: ColorTools.scaffoldBg,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(15.0),
-          child: Column(
-            children: [
-              Text(
-                    AppText.titleHead,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
-                  ),
-                  SizedBox(height: 15),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  
-                  Text(AppText.ageTitle, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),),
-                  Text(AppText.ageSubtitle),
-                  SizedBox(height: 15),
-                  ...dtView.ageRanges
-                      .map((range) => AgeRange(value: range))
-                      ,
-                  SizedBox(height: 15),
-                  Text(AppText.genderTitle, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),),
-                  Text(AppText.genderSub),
-                  SizedBox(height: 15),
-                  ...dtView.genderRanges
-                      .map((range) => GenderRange(value: range))
-                      ,
-              
-                  SizedBox(height: 10),
-                 
-                ]
-              ),
-               MButton(
-                    label: AppText.start,
-                    onPress: () {
-                      
-                      Navigator.pushNamed(context, '/signIn');
-                    },
-                    color: ColorTools.primary,
-                    textColor: Colors.white,
-                  ),
-                  TextButton(
-                    onPressed: () {
-                     dtView.skip(context);
-                    },
-                    child: Text(
-                      AppText.skip,
-                      style: TextStyle(color: ColorTools.primary),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              children: [
+                Text(
+                      AppText.titleHead,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                     ),
-                  ),
-            ],
+                    SizedBox(height: 15),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+
+                    Text(AppText.ageTitle, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),),
+                    Text(AppText.ageSubtitle),
+                    SizedBox(height: 15),
+                    ...dtView.ageRanges
+                        .map((range) => AgeRange(value: range))
+                        ,
+                    SizedBox(height: 15),
+                    Text(AppText.genderTitle, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),),
+                    Text(AppText.genderSub),
+                    SizedBox(height: 15),
+                    ...dtView.genderRanges
+                        .map((range) => GenderRange(value: range))
+                        ,
+
+                    SizedBox(height: 10),
+
+                  ]
+                ),
+                 MButton(
+                      label: AppText.start,
+                      onPress: () {
+                        Navigator.pushNamed(context, AppRoutes.signUp);
+                      },
+                      color: ColorTools.primary,
+                      textColor: Colors.white,
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        // Navigator.pushNamed(context, '/homePage');
+                       dtView.skip(context);
+                      },
+                      child: Text(
+                        AppText.skip,
+                        style: TextStyle(color: ColorTools.primary),
+                      ),
+                    ),
+              ],
+            ),
           ),
         ),
       ),
