@@ -13,12 +13,12 @@ class BFormTheme{
 
       fillColor: ColorTools.lightGrey,
       enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15.0),
-          borderSide: BorderSide(color: Colors.grey.withValues(alpha: 0.1), width: 2.0)
+          borderRadius: BorderRadius.circular(5.0),
+          borderSide: BorderSide(color: Colors.grey.withValues(alpha: 0.3), width: 2.0)
       ),
-      focusedBorder: OutlineInputBorder(borderSide: const BorderSide(color: Colors.black,), borderRadius: BorderRadius.circular(15.0)),
+      focusedBorder: OutlineInputBorder(borderSide: const BorderSide(color: Colors.black,), borderRadius: BorderRadius.circular(5.0)),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10.0),
+        borderRadius: BorderRadius.circular(5.0),
         borderSide: BorderSide(color: Colors.red, width: 2.0),
       ),
       focusedErrorBorder: OutlineInputBorder(
@@ -46,7 +46,7 @@ class BFormTheme{
         borderSide: BorderSide(color: Colors.red, width: 2.0),
       ),
       focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.red),
+          // borderSide: BorderSide(color: Colors.red),
           borderRadius: BorderRadius.circular(10.0)
       ),
 

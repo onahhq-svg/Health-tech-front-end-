@@ -16,9 +16,8 @@ class OnboardPage extends StatelessWidget {
     // final index = context.watch();
 
     return Scaffold(
-      backgroundColor: ColorTools.foreColor,
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(15, 60, 15, 24),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -61,6 +60,7 @@ class OnboardPage extends StatelessWidget {
                  ],
                ),
              ),
+              const SizedBox(height: 70,),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

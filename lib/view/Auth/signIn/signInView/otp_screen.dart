@@ -50,6 +50,7 @@ class _OtpScreenState extends State<OtpScreen> {
             child: Column(
               // crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const SizedBox(height: 50,),
                 Text(
                   AppText.verifyTitle,
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
@@ -113,7 +114,7 @@ class _OtpScreenState extends State<OtpScreen> {
                           children: [
                             Text(AppText.noCode),
                             InkWell(
-                                onTap: () => readOtp.resetTimer(),
+                                onTap: () {readOtp.resetTimer(); readOtp.startTimer();},
                                 child: const Text(' Resend', style: TextStyle(color: ColorTools.primary),)),
                             const Spacer(),
                             Consumer<OtpViewModel>(

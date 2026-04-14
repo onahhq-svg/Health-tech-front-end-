@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:leli/config/routes/end_points.dart';
+import 'package:leli/config/ApiEndpoints/end_points.dart';
 import 'package:leli/core/connection/networtInfo.dart';
 import 'package:leli/core/tools/data_state.dart';
 import 'package:leli/data/Dio/api_service.dart';

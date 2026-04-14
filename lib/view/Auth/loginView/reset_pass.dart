@@ -5,6 +5,7 @@ import 'package:leli/core/utils/Helper/loader_helper.dart';
 import 'package:leli/core/utils/shapes/curve_box.dart';
 import 'package:leli/core/utils/shapes/gradient_cont.dart';
 import 'package:leli/core/utils/widgets/custom_rich_text.dart';
+import 'package:leli/core/utils/widgets/custom_snackbar.dart';
 import 'package:leli/core/utils/widgets/form_widget.dart';
 import 'package:leli/core/validator/validator.dart';
 import 'package:provider/provider.dart';
@@ -69,8 +70,8 @@ class ResetPass extends StatelessWidget {
                   all: 0,
                   borderWidth: 1.0,
                   borderColor: Colors.blue.shade50,
-                  height: 350,
-                  paddingAll: 8.0,
+                  height: 400,
+                  paddingAll: 15.0,
                   child: Form(
                     key: formKey,
                     child: Column(
@@ -104,6 +105,8 @@ class ResetPass extends StatelessWidget {
                               context.read<LoaderHelper>().runWithHelper((){
                                 Navigator.popAndPushNamed(context, AppRoutes.forgetPwd,);
                               });
+                            }else{
+                              CustomSnackbar.errorSnack(context, 'Enter your emal address to continue');
                             }
                           },
                           label: 'Reset Password',
@@ -115,7 +118,7 @@ class ResetPass extends StatelessWidget {
                           onPressed: () {
                             Navigator.popAndPushNamed(context, AppRoutes.login);
                           },
-                          child: Text(
+                          child: const Text(
                             "Back to Login",
                             style: TextStyle(color: ColorTools.primary),
                           ),
@@ -132,7 +135,7 @@ class ResetPass extends StatelessWidget {
                             ),
                           ),
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                       ],
                     ),
                   ),

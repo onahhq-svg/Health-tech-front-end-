@@ -21,6 +21,7 @@ class MButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 350,
+      // height: 50,
       child: ElevatedButton(
         onPressed: onPress,
         style: ElevatedButton.styleFrom(

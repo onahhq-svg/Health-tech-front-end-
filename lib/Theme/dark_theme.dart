@@ -16,6 +16,11 @@ final ThemeData darkTheme = ThemeData(
         color: ColorTools.primary,
     ),
 
+    iconTheme: const IconThemeData(
+        color: ColorTools.foreColor,
+
+    ),
+
     colorScheme: const ColorScheme.light(
         brightness: Brightness.dark,
         primary: ColorTools.primary,
@@ -42,8 +47,8 @@ final ThemeData darkTheme = ThemeData(
 
     elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-            backgroundColor: ColorTools.primary,
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            backgroundColor: ColorTools.primaryGrey,
+            // padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
             textStyle: DarkTextTheme.body.copyWith(color: ColorTools.defaultBtn)
         )
     ),
@@ -52,7 +57,7 @@ final ThemeData darkTheme = ThemeData(
         color: ColorTools.defaultBtn
     ),
     listTileTheme: ListTileThemeData(
-        textColor: DarkTextTheme.body.color,
+        textColor: DarkTextTheme.small.color,
         iconColor: ColorTools.defaultBtn,
         tileColor: Colors.transparent
     )

@@ -22,7 +22,6 @@ class _DetailsOnboardState extends State<DetailsOnboard> {
     final dtView = context.watch<DetailsViewModel>();
 
     return Scaffold(
-      backgroundColor: ColorTools.scaffoldBg,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(

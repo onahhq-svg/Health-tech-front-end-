@@ -62,19 +62,20 @@ class FormWidget extends StatelessWidget {
           hintText: hintText,
           suffixIcon: suffixIcon,
           prefixIcon: prefixIcon,
+
           // fillColor: AppColors.lightGreen,
 
-          border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(15),
-            borderSide: BorderSide()
-          ),
-          enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20),
-              borderSide: BorderSide()
-          ), focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
-          borderSide: BorderSide(color: Colors.black12)
-      )
+          // border: OutlineInputBorder(
+          //     borderRadius: BorderRadius.circular(15),
+          //   borderSide: BorderSide()
+          // ),
+          // enabledBorder: OutlineInputBorder(
+          //     borderRadius: BorderRadius.circular(20),
+          //     borderSide: BorderSide()
+          // ), focusedBorder: OutlineInputBorder(
+          // borderRadius: BorderRadius.circular(20),
+          // borderSide: BorderSide(color: Colors.black12)
+      // )
       ),
     );
   }

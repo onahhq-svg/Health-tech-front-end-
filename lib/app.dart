@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:leli/Theme/app_theme.dart';
 import 'package:leli/config/routes/app_routes.dart';
 import 'package:leli/view/Auth/loginView/reset_pass.dart';
 import 'package:leli/view/homeView/screens/home_view.dart';
+import 'package:leli/view/homeView/screens/main_screen.dart';
 import 'package:leli/view/onboards/details_onboard.dart';
 import 'package:leli/view/onboards/oboard.dart';
 import 'package:leli/view/onboards/splash_screen.dart';
@@ -25,6 +27,9 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       themeAnimationStyle: AnimationStyle(),
+      theme: BAppTheme.light,
+      darkTheme: BAppTheme.dark,
+      themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
       routes: {
@@ -38,6 +43,7 @@ class _MyAppState extends State<MyApp> {
         AppRoutes.forgetPwd : (context) => NewPassword(),
 
         AppRoutes.home : (context) => HomePage(),
+        AppRoutes.mainScreen  : (context) => MainScreen(),
 
       },
     );

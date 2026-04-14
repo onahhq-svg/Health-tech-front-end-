@@ -1,6 +1,6 @@
 
 import 'package:dio/dio.dart';
-import 'package:leli/config/routes/end_points.dart';
+import 'package:leli/config/ApiEndpoints/end_points.dart';
 import 'package:leli/data/Dio/api_service.dart';
 import 'package:leli/data/models/postModels/post_model.dart';
 

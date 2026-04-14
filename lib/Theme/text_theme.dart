@@ -7,22 +7,22 @@ import 'color_theme.dart';
 class LightTextTheme{
 
   static const TextStyle headings = TextStyle(
-    fontSize: 30,
+    fontSize: 25,
     fontWeight: FontWeight.bold,
       color: ColorTheme.textLight
   );
   static const TextStyle subHead = TextStyle(
-      fontSize: 25,
+      fontSize: 20,
       fontWeight: FontWeight.bold,
       color: ColorTools.darkBg
   );
   static const TextStyle body = TextStyle(
-      fontSize: 17,
+      fontSize: 15,
      color: ColorTheme.textLight
   );
 
   static const TextStyle small = TextStyle(
-      fontSize: 13,
+      fontSize: 10,
       color: ColorTheme.textLight
   );
   static const TextStyle medium = TextStyle(
@@ -36,26 +36,26 @@ class LightTextTheme{
 class DarkTextTheme{
 
   static const TextStyle headings = TextStyle(
-      fontSize: 30,
+      fontSize: 20,
       fontWeight: FontWeight.bold,
       color: ColorTheme.textDark
   );
   static const TextStyle subHead = TextStyle(
-      fontSize: 25,
+      fontSize: 18,
       fontWeight: FontWeight.bold,
       color: ColorTheme.textDark
   );
   static const TextStyle body = TextStyle(
-      fontSize: 17,
+      fontSize: 15,
       color: ColorTheme.textDark
   );
 
   static const TextStyle small = TextStyle(
-      fontSize: 13,
+      fontSize: 10,
       color: ColorTheme.textDark
   );
   static const TextStyle medium = TextStyle(
-      fontSize: 20,
+      fontSize: 16,
       color: ColorTheme.textDark
   );
 

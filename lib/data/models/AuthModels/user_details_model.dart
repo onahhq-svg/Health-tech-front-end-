@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-class UserDetailsModel {
+class ProfileModel {
   String name;
   String username;
   String bio;
@@ -10,7 +10,7 @@ class UserDetailsModel {
   String status;
   List<String> interests;
 
-  UserDetailsModel({
+  ProfileModel({
     required this.name,
     required this.username,
     required this.bio,
@@ -21,8 +21,8 @@ class UserDetailsModel {
     required this.interests,
   });
 
-  factory UserDetailsModel.fromMap(Map<String, dynamic> map) {
-    return UserDetailsModel(
+  factory ProfileModel.fromMap(Map<String, dynamic> map) {
+    return ProfileModel(
       name: map["name"] ?? "",
       username: map["username"] ?? "",
       bio: map["bio"] ?? "",
@@ -33,7 +33,7 @@ class UserDetailsModel {
       interests: map["interests"]
     );
   }
-  Map<String, dynamic> toMap(UserDetailsModel card){
+  Map<String, dynamic> toMap(ProfileModel card){
     return{
       "name": card.name,
       "username": card.username,
@@ -45,8 +45,8 @@ class UserDetailsModel {
       "interests": card.interests,
     };
   }
-  factory UserDetailsModel.fromJson(String source){
-    return UserDetailsModel.fromMap(jsonDecode(source));
+  factory ProfileModel.fromJson(String source){
+    return ProfileModel.fromMap(jsonDecode(source));
   }
 
   String toJson(card){

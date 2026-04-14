@@ -37,12 +37,13 @@ final ThemeData lightTheme = ThemeData(
   floatingActionButtonTheme: FloatingActionButtonThemeData(
     backgroundColor: ColorTools.primary
   ),
+iconTheme: IconThemeData(color: ColorTools.darkBg),
 
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: ColorTools.primary,
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-      textStyle: LightTextTheme.body.copyWith(color: ColorTools.defaultBtn)
+      backgroundColor: ColorTools.buttonHover,
+      // padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+      textStyle: LightTextTheme.body.copyWith(color: ColorTools.buttonHover)
     )
   ),
   inputDecorationTheme: BFormTheme.lightInputTheme,
@@ -51,7 +52,7 @@ final ThemeData lightTheme = ThemeData(
   ),
 
     listTileTheme: ListTileThemeData(
-        textColor: LightTextTheme.body.color,
+        textColor: LightTextTheme.small.color,
         iconColor: ColorTools.darkBg,
         tileColor: Colors.transparent
     )

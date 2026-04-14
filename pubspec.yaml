@@ -56,14 +56,14 @@ dev_dependencies:
 #  hive_generator: ^2.0.1
 #  build_runner: ^2.4.13
   flutter_native_splash: ^2.4.6
-#
-#  flutter_launcher_icons: ^0.14.4
-#
-#flutter_launcher_icons:
-#  android: "launcher_icon"
-#  ios: true
-#  image_path: "Assets/Icon/icon.png"
-#  min_sdk_android: 21
+
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "Assets/logo/blueLogo.png"
+  min_sdk_android: 21
 
 flutter_native_splash:
     color: "#0072CE"

@@ -10,7 +10,7 @@ class ColorTheme{
 
   // text Color Theme
   static const Color textLight = ColorTools.darkBg;
-  static const Color textDark = ColorTools.defaultBtn;
+  static const Color textDark = ColorTools.scaffoldBg;
 
   // Accent
   static const Color accents = ColorTools.primary;

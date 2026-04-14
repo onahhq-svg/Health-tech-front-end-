@@ -28,7 +28,7 @@ class SignViewModel{
           size: 15,
         ),
         const SizedBox(width: 6.0),
-        Text(text, style: TextStyle(color: valid ? Colors.black : Colors.red, fontSize: 14)),
+        Text(text, style: TextStyle(color: valid ? Colors.green : Colors.red, fontSize: 14)),
       ],
     );
   }

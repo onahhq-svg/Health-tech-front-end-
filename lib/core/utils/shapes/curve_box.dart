@@ -35,7 +35,7 @@ class CurveBox extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: borderColor ?? Colors.white, width: borderWidth ?? 0.0,),
         borderRadius: BorderRadius.only(topLeft: Radius.circular(topRadius ?? 80), bottomRight: Radius.circular(100)),
-       color: color ?? ColorTools.scaffoldBg,
+       color: color ?? Theme.of(context).scaffoldBackgroundColor,
        
       ),
       child: child,

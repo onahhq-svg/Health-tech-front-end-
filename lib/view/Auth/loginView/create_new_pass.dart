@@ -136,7 +136,9 @@ class _NewPasswordState extends State<NewPassword> {
                           onPress: () {
                             if(newPwdCtrl.text.isNotEmpty && confirmNewPwdCtrl.text.isNotEmpty){
                               context.read<LoaderHelper>().runWithHelper((){
-                                VerifyDialog().verifiedDialog(context, 'Password Changed');
+                                VerifyDialog().verifiedDialog(context, 'Password Changed', () {
+                                  Navigator.pushNamedAndRemoveUntil(context, AppRoutes.mainScreen, (routes)=> false);
+                                });
                               });
                             }else{
                               CustomSnackbar.errorSnack(context, 'Enter new password to continue');

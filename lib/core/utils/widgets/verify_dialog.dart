@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:leli/config/routes/app_routes.dart';
 import 'package:leli/core/constant/app_colors.dart';
 import 'package:leli/core/utils/widgets/mbtn.dart';
 
 class VerifyDialog{
 
-  Future<dynamic> verifiedDialog(BuildContext context, String message) {
+  Future<dynamic> verifiedDialog(BuildContext context, String message, VoidCallback onPressed) {
     return showDialog(
       context: context,
       builder: ((context) => AlertDialog(
@@ -25,9 +24,7 @@ class VerifyDialog{
             ),
             MButton(
               label: "Continue",
-              onPress: () {
-                Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (routes)=> false);
-              },
+              onPress: onPressed,
               textColor: Colors.black,
               color: Colors.white,
             ),

@@ -78,7 +78,7 @@ class _LoginInScreenState extends State<LoginInScreen> {
                       const SizedBox(height: 4),
                       Text(
                         AppText.welSub,
-                        style: TextStyle(color: Colors.black38),
+                        // style: TextStyle(color: Colors.black38),
                       ),
                       SizedBox(height: 40),
                     ],
@@ -91,7 +91,6 @@ class _LoginInScreenState extends State<LoginInScreen> {
                     all: 15.0,
                     height: 470,
                     topRadius: 50,
-                    color: Colors.white,
                     paddingAll: 15,
                     borderColor: Colors.blue.shade50,
                     borderWidth: 1.0,
@@ -167,14 +166,13 @@ class _LoginInScreenState extends State<LoginInScreen> {
                             loading: context.watch<LoaderHelper>().loading,
                             onPress: () {
                               FocusScope.of(context).unfocus();
-                              // print(loader.loading);
-                              print(formKey.currentState!.validate());
+
                               if (formKey.currentState!.validate() &&
                                   pwdCtrl.text.isNotEmpty) {
                                 context.read<LoaderHelper>().runWithHelper(() {
                                   Navigator.pushNamedAndRemoveUntil(
                                     context,
-                                    AppRoutes.home,
+                                    AppRoutes.mainScreen,
                                     (route) => false,
                                   );
                                   CustomSnackbar.successSnack(
@@ -183,16 +181,10 @@ class _LoginInScreenState extends State<LoginInScreen> {
                                   );
                                 });
                               } else {
-                                //   CustomSnackbar.errorSnack(
-                                //     context,
-                                //     'Filled all the required fields',
-                                //   );
-
-                                TopNotificationWidget(
-                                  message: 'Successfully',
-                                  backgroundColor: Colors.yellow,
-                                  onDismissed: () {},
-                                );
+                                  CustomSnackbar.errorSnack(
+                                    context,
+                                    'Filled all the required fields',
+                                  );
                               }
                               FocusScope.of(context).unfocus();
                               // For testing purpose only

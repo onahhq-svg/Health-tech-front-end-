@@ -1,7 +1,7 @@
 
 import 'package:dio/dio.dart';
 
-import '../../config/routes/end_points.dart';
+import '../../config/ApiEndpoints/end_points.dart';
 
 class DioClient{
 
