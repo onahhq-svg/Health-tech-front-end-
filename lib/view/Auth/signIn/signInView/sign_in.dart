@@ -114,7 +114,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             _label(AppText.nameLabel),
                             const SizedBox(height: 5),
                             FormWidget(
-                              hintText: 'Enter your full name',
+                              label: 'Full name',
                               fieldKey: nameKey,
                               valController: p.nameCtrl,
                               validator: (val) =>
@@ -128,7 +128,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             _label(AppText.emailLabel),
                             const SizedBox(height: 5),
                             FormWidget(
-                              hintText: 'example@example.com',
+                              label: 'Email Address',
                               fieldKey: mailKey,
                               valController: p.mailCtrl,
                               validator: (val) => Validator.validateEmail(val),
@@ -141,7 +141,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             _label(AppText.passwordLabel),
                             const SizedBox(height: 5),
                             FormWidget(
-                              hintText: 'enter password',
+                              label: 'Enter password',
                               fieldKey: pwdKey,
                               valController: p.pwdCtrl,
                               obscure: pwdObscure,
@@ -169,7 +169,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             _label(AppText.confirmPassword),
                             const SizedBox(height: 5),
                             FormWidget(
-                              hintText: 'confirm password',
+                              label: 'Confirm password',
                               obscure: confirmPwdObscure,
                               valController: p.confirmPwdCtrl,
                               fieldKey: confirmPwdKey,

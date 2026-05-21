@@ -4,7 +4,7 @@ import 'package:leli/view/homeView/screens/account_view.dart';
 import 'package:leli/view/homeView/screens/chat_screen.dart';
 import 'package:leli/view/homeView/screens/home_view.dart';
 import 'package:leli/view/homeView/screens/rate_screen.dart';
-import 'package:leli/view/homeView/screens/search_view.dart';
+import 'package:leli/view/homeView/screens/prof_views.dart';
 
 class NavBarViewModel extends ChangeNotifier{
   int _selctedIndex = 0;
@@ -17,8 +17,8 @@ class NavBarViewModel extends ChangeNotifier{
 
   List<Widget> screens = [
     HomePage(),
-    SearchView(),
-    RateScreenView(),
+    ProfessionalViews(),
+    // RateScreenView(),
     ChatScreenView(),
     AccountView(),
   ];

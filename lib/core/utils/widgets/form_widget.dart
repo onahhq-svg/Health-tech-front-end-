@@ -6,7 +6,7 @@ class FormWidget extends StatelessWidget {
   const FormWidget({
     this.hintText,
     this.suffixIcon,
-    this.label,
+    required this.label,
     this.obscure,
     this.min,
     this.max,
@@ -26,7 +26,7 @@ class FormWidget extends StatelessWidget {
 
   final String? hintText;
   final Widget? suffixIcon;
-  final String? label;
+  final String label;
   final bool? obscure;
   final int? min;
   final int? max;
@@ -56,10 +56,9 @@ class FormWidget extends StatelessWidget {
       // maxLines: max,
       // keyboardType: TextInputType.multiline, // For address where the input box expands
       decoration: InputDecoration(
-        // label: Text(label ?? ''),
+        label: Text(label ?? ''),
         counterText: '',
         // filled: true,
-          hintText: hintText,
           suffixIcon: suffixIcon,
           prefixIcon: prefixIcon,
 

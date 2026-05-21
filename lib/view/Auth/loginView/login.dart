@@ -103,7 +103,7 @@ class _LoginInScreenState extends State<LoginInScreen> {
                         LoginInScreen._label(AppText.emailLabel),
                         const SizedBox(height: 5),
                         FormWidget(
-                          hintText: "example@exampl.com",
+                          label: "Email address",
                           valController: mailCtrl,
                           fieldKey: mailKey,
                           validator: (val) => Validator.validateEmail(val),
@@ -114,7 +114,7 @@ class _LoginInScreenState extends State<LoginInScreen> {
                         LoginInScreen._label(AppText.passwordLabel),
                         SizedBox(height: 5),
                         FormWidget(
-                          hintText: '********',
+                          label: 'password',
                           valController: pwdCtrl,
                           obscure: obscurePassword,
                           fieldKey: pwdKey,

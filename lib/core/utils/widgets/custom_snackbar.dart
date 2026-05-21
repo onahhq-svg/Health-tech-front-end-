@@ -11,6 +11,7 @@ class CustomSnackbar {
         backgroundColor: Colors.green,
         dismissDirection: DismissDirection.startToEnd,
         behavior: SnackBarBehavior.floating,
+
       margin: EdgeInsets.only(bottom: MediaQuery.of(context).size.height- 100, right: 16, left: 16),
       ),
     );

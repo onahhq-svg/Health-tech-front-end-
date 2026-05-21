@@ -12,8 +12,9 @@ final ThemeData darkTheme = ThemeData(
     brightness: Brightness.dark,
     primaryColor: ColorTools.defaultBtn,
     scaffoldBackgroundColor: ColorTheme.backgroundDark,
+    cardColor: ColorTools.cardDark,
     cardTheme: CardThemeData(
-        color: ColorTools.primary,
+        color: ColorTools.cardDark,
     ),
 
     iconTheme: const IconThemeData(
@@ -24,7 +25,7 @@ final ThemeData darkTheme = ThemeData(
     colorScheme: const ColorScheme.light(
         brightness: Brightness.dark,
         primary: ColorTools.primary,
-        secondary: ColorTheme.accents
+        secondary: ColorTheme.accents,
     ),
 
     appBarTheme: AppBarTheme(

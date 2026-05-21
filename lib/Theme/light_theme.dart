@@ -10,8 +10,9 @@ final ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
   primaryColor: ColorTools.primary,
   scaffoldBackgroundColor: ColorTheme.backgroundLight,
+  cardColor: ColorTools.cardLight,
   cardTheme: CardThemeData(
-    color: ColorTools.defaultBtn
+    color: ColorTools.cardLight
   ),
 
   colorScheme: const ColorScheme.light(

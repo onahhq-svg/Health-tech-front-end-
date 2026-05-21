@@ -19,7 +19,10 @@ class MainScreen extends StatelessWidget {
           currentIndex: home.selectedIndex,
           selectedItemColor: ColorTools.primary,
           unselectedItemColor: Theme.of(context).iconTheme.color,
+          showSelectedLabels: true,
           // backgroundColor: Colors.transparent,
+          enableFeedback: true,
+          type: BottomNavigationBarType.shifting,
           iconSize: 25,
 
           onTap: (index) {
@@ -29,18 +32,19 @@ class MainScreen extends StatelessWidget {
             BottomNavigationBarItem(
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               icon: Icon(Icons.home_outlined),
-              label: '',
+              label: 'home',
+              tooltip: '2'
             ),
-            const BottomNavigationBarItem(icon: Icon(Icons.search), label: ''),
-            const BottomNavigationBarItem(
-              icon: Icon(Icons.star_rate_outlined),
-              label: '',
-            ),
+            const BottomNavigationBarItem(icon: Icon(Icons.people_alt_outlined), label: 'professionals'),
+            // const BottomNavigationBarItem(
+            //   icon: Icon(Icons.star_rate_outlined),
+            //   label: '',
+            // ),
             const BottomNavigationBarItem(
               icon: Icon(Icons.message_outlined),
-              label: '',
+              label: 'chats',
             ),
-            const BottomNavigationBarItem(icon: Icon(Icons.person), label: ''),
+            const BottomNavigationBarItem(icon: Icon(Icons.person), label: 'profile'),
           ],
         ),
         body: home.screens[home.selectedIndex],

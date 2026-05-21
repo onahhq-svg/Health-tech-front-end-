@@ -86,7 +86,7 @@ class ResetPass extends StatelessWidget {
                         ),
                         SizedBox(height: 5),
                         FormWidget(
-                          hintText: 'sample@sample.com',
+                          label: 'Email address',
                           fieldKey: mailKey,
                           valController: mailCtrl,
                           onChanged: (val) => mailKey.currentState?.validate(),

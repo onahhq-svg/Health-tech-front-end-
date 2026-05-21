@@ -16,7 +16,7 @@ class BFormTheme{
           borderRadius: BorderRadius.circular(5.0),
           borderSide: BorderSide(color: Colors.grey.withValues(alpha: 0.3), width: 2.0)
       ),
-      focusedBorder: OutlineInputBorder(borderSide: const BorderSide(color: Colors.black,), borderRadius: BorderRadius.circular(5.0)),
+      focusedBorder: OutlineInputBorder(borderSide: const BorderSide(color: ColorTools.primary,), borderRadius: BorderRadius.circular(5.0)),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(5.0),
         borderSide: BorderSide(color: Colors.red, width: 2.0),
@@ -40,7 +40,7 @@ class BFormTheme{
           borderRadius: BorderRadius.circular(15.0),
           borderSide: BorderSide(color: ColorTools.foreColor, width: 2.0)
       ),
-      focusedBorder: OutlineInputBorder(borderSide: const BorderSide(color: ColorTools.foreColor,), borderRadius: BorderRadius.circular(15.0)),
+      focusedBorder: OutlineInputBorder(borderSide: const BorderSide(color: ColorTools.primary,), borderRadius: BorderRadius.circular(15.0)),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10.0),
         borderSide: BorderSide(color: Colors.red, width: 2.0),

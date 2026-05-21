@@ -95,7 +95,7 @@ class _NewPasswordState extends State<NewPassword> {
                         const SizedBox(height: 10.0),
                         //New Password Field
                         FormWidget(
-                          hintText: 'New Password',
+                          label: 'New Password',
                           fieldKey: newPwdKey,
                           valController: newPwdCtrl,
                           obscure: pwdObscure,
@@ -117,7 +117,7 @@ class _NewPasswordState extends State<NewPassword> {
                         const SizedBox(height: 10.0),
                         //Confirm Password Field
                         FormWidget(
-                          hintText: 'Confirm new Password',
+                          label: 'Confirm new Password',
                           fieldKey: confirmNewPwdKey,
                           valController: confirmNewPwdCtrl,
                           obscure: confirmPwdObscure,
