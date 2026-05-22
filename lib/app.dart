@@ -22,6 +22,12 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   // This widget is the root of your application.
 
+  ThemeMode _themeMode = ThemeMode.light;
+
+  void _toggleTheme() =>
+      setState(() => _themeMode = _themeMode == ThemeMode.light
+          ? ThemeMode.dark
+          : ThemeMode.light);
 
   @override
   Widget build(BuildContext context) {

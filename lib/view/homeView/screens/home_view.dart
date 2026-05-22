@@ -3,8 +3,11 @@ import 'package:leli/core/constant/app_colors.dart';
 import 'package:leli/core/utils/shapes/gradient_cont.dart';
 import 'package:leli/core/utils/widgets/read_more_text.dart';
 import 'package:leli/data/models/AuthModels/user_details_model.dart';
+import 'package:leli/view/homeView/widgets/shared_widget.dart';
 import 'package:leli/viewModel/homeViewModel/home_view_model.dart';
 import 'package:provider/provider.dart';
+
+import '../widgets/post_card.dart';
 
 class HomePage extends StatefulWidget {
   HomePage({super.key});
@@ -13,25 +16,140 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin{
   final GlobalKey drawerKey = GlobalKey();
+
+  late AnimationController _headerAnim;
+  final List<Map<String, dynamic>> _posts =
+  kPosts.map((p) => Map<String, dynamic>.from(p)).toList();
+
+  @override
+  void initState() {
+    super.initState();
+    _headerAnim = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 800));
+    _headerAnim.forward();
+  }
+
+  @override
+  void dispose() {
+    _headerAnim.dispose();
+    super.dispose();
+  }
+
+  void _toggleLike(int index) {
+    setState(() {
+      final post = _posts[index];
+      post['liked'] = !post['liked'];
+      post['likes'] =
+      post['liked'] ? post['likes'] + 1 : post['likes'] - 1;
+    });
+  }
+
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final readHome = context.read<HomeViewModel>();
-    final watchHome = context.watch<HomeViewModel>();
-
-    // final post = PostModel(title: "title", content: "content", id: 1, comments: 10, likes: 20, );
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          // mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // PostCard(),
-          ],
-        ),
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            floating: true,
+            snap: true,
+            backgroundColor: isDark ? const Color(0xFF0A1628) : const Color(0xFFF8FBFF),
+            title: SlideTransition(
+              position: Tween<Offset>(
+                  begin: const Offset(-0.3, 0), end: Offset.zero)
+                  .animate(CurvedAnimation(
+                  parent: _headerAnim, curve: Curves.easeOut)),
+              child: FadeTransition(
+                opacity: _headerAnim,
+                child: Row(
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [cs.primary, cs.secondary],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Icon(Icons.health_and_safety_rounded,
+                          color: Colors.white, size: 20),
+                    ),
+                    const SizedBox(width: 10),
+                    Text('HealthPro',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 22,
+                          color: cs.primary,
+                          letterSpacing: -0.5,
+                        )),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              // IconButton(
+              //   icon: Icon(
+              //     widget.themeMode == ThemeMode.dark
+              //         ? Icons.light_mode_rounded
+              //         : Icons.dark_mode_rounded,
+              //     color: cs.primary,
+              //   ),
+              //   onPressed: widget.onToggleTheme,
+              // ),
+              IconButton(
+                icon: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Icon(Icons.notifications_outlined, color: cs.primary),
+                    Positioned(
+                      right: -2,
+                      top: -2,
+                      child: Container(
+                        width: 9,
+                        height: 9,
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: isDark
+                                  ? const Color(0xFF0A1628)
+                                  : const Color(0xFFF8FBFF),
+                              width: 1.5),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                onPressed: () {},
+              ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          SliverToBoxAdapter(
+            child: StoriesRow(cs: cs, isDark: isDark),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+            sliver: SliverList(
+              delegate: SliverChildBuilderDelegate(
+                    (ctx, i) => PostCard(
+                  post: _posts[i],
+                  onLike: () => _toggleLike(i),
+                  index: i,
+                ),
+                childCount: _posts.length,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -117,30 +235,77 @@ class CustomSelectBox extends StatelessWidget {
   }
 }
 
-//
-// drawer: Drawer(
-// backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-// width: 220,
-// child: Column(
-// children: [
-// SmallGradient(
-// height: 140,
-// child: Center(
-// child: ListTile(
-// leading: CircleAvatar(radius: 30),
-// title: Text(
-// userDetails.username,
-// style: Theme.of(context).textTheme.headlineMedium,
-// ),
-// subtitle: Text(userDetails.status),
-// ),
-// ),
-// ),
-// const SizedBox(height: 50),
-// drawerList('Profile', Icons.account_circle_outlined, () {}),
-// drawerList('Your Activity', Icons.cloud_upload, () {}),
-// drawerList('Trending Topics', Icons.trending_up_rounded, () {}),
-// drawerList('Verify', Icons.verified_user_outlined, () {}),
-// ],
-// ),
-// ),
+
+class StoriesRow extends StatelessWidget {
+  final ColorScheme cs;
+  final bool isDark;
+  const StoriesRow({required this.cs, required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    final items = [
+      ('Your Story', Icons.add, cs.primary),
+      ...kProfessionals.take(4).map((p) => (p['name'] as String, null, p['avatarColor'] as Color)),
+    ];
+
+    return SizedBox(
+      height: 90,
+      child: ListView.builder(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        scrollDirection: Axis.horizontal,
+        itemCount: items.length,
+        itemBuilder: (ctx, i) {
+          final item = items[i];
+          final isFirst = i == 0;
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+            child: Column(
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    gradient: isFirst
+                        ? null
+                        : LinearGradient(
+                        colors: [cs.primary, cs.secondary],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight),
+                    color: isFirst
+                        ? (isDark ? const Color(0xFF1A2F4A) : const Color(0xFFE3F2FD))
+                        : null,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                        color: isFirst ? cs.primary : Colors.transparent,
+                        width: 2),
+                  ),
+                  child: isFirst
+                      ? Icon(Icons.add_rounded, color: cs.primary, size: 26)
+                      : Center(
+                    child: Text(
+                      kProfessionals[i - 1]['avatar'] as String,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  isFirst ? 'Your Story' : (item.$1.split(' ')[0] + ' ' + (item.$1.split(' ').length > 1 ? item.$1.split(' ').last : '')),
+                  style: TextStyle(
+                      fontSize: 9,
+                      color: cs.onSurface.withOpacity(0.6),
+                      fontWeight: FontWeight.w500),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

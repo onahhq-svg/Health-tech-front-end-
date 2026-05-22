@@ -6,20 +6,26 @@ import 'form_field_theme.dart';
 import 'text_theme.dart';
 
 final ThemeData lightTheme = ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.light,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: ColorTools.primary,
+      brightness: Brightness.light,
+      primary: ColorTools.primary,
+      secondary: ColorTheme.accents,
+      surface: const Color(0xFFF8FBFF),
+    ),
 
-  brightness: Brightness.light,
   primaryColor: ColorTools.primary,
   scaffoldBackgroundColor: ColorTheme.backgroundLight,
   cardColor: ColorTools.cardLight,
-  cardTheme: CardThemeData(
-    color: ColorTools.cardLight
-  ),
+    cardTheme: CardThemeData(
+      elevation: 0,
+      shape:
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      color: ColorTools.cardLight,
+    ),
 
-  colorScheme: const ColorScheme.light(
-    brightness: Brightness.light,
-    primary: ColorTools.primary,
-    secondary: ColorTheme.accents
-  ),
 
   appBarTheme: AppBarTheme(
     backgroundColor: ColorTools.primary,

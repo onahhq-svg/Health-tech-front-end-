@@ -15,9 +15,25 @@ class NavBarViewModel extends ChangeNotifier{
     notifyListeners();
   }
 
+  void onNavTap(int i, AnimationController fabController) {
+    if (i == _selctedIndex) return;
+    _selctedIndex = i;
+    notifyListeners();
+    if (i == 0) {
+      fabController.reset();
+      fabController.forward();
+    }
+    notifyListeners();
+  }
+
+  void showFab(){
+    _selctedIndex = 0;
+    notifyListeners();
+  }
+
   List<Widget> screens = [
     HomePage(),
-    ProfessionalViews(),
+    ProfessionalsViewPage(onChatStart: (Map<String, dynamic> chat){},),
     // RateScreenView(),
     ChatScreenView(),
     AccountView(),

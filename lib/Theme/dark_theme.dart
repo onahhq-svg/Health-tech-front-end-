@@ -8,25 +8,35 @@ import 'text_theme.dart';
 
 final ThemeData darkTheme = ThemeData(
 
-    // useMaterial3: 3,
+    useMaterial3: true,
     brightness: Brightness.dark,
+    colorScheme: ColorScheme.fromSeed(
+        seedColor: ColorTools.primary,
+        brightness: Brightness.dark,
+        primary: ColorTools.primaryGrey,
+        secondary: const Color(0xFF90CAF9),
+        surface: const Color(0xFF0A1628),
+    ),
+    // useMaterial3: 3,
     primaryColor: ColorTools.defaultBtn,
     scaffoldBackgroundColor: ColorTheme.backgroundDark,
     cardColor: ColorTools.cardDark,
     cardTheme: CardThemeData(
-        color: ColorTools.cardDark,
+      elevation: 0,
+      shape:
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      color: const Color(0xFF0F2137),
     ),
-
     iconTheme: const IconThemeData(
         color: ColorTools.foreColor,
 
     ),
 
-    colorScheme: const ColorScheme.light(
-        brightness: Brightness.dark,
-        primary: ColorTools.primary,
-        secondary: ColorTheme.accents,
-    ),
+    // colorScheme: const ColorScheme.light(
+    //     brightness: Brightness.dark,
+    //     primary: ColorTools.primary,
+    //     secondary: ColorTheme.accents,
+    // ),
 
     appBarTheme: AppBarTheme(
         backgroundColor: ColorTools.darkBg,
