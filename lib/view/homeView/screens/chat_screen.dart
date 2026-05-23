@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:leli/core/constant/app_colors.dart';
+import 'package:leli/data/models/prof_model.dart';
 import 'package:leli/view/homeView/screens/chat_details_page.dart';
 
 import '../widgets/shared_widget.dart';
@@ -10,59 +11,14 @@ class ChatScreenView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          Container(decoration:  BoxDecoration(
-            borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(40), )
-          ),),
-          Row(
-            children: [
-              Expanded(
-                child: Container(
-                  height: 30,
-                  margin: const EdgeInsets.all(5.0),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    color: Theme.of(context).cardColor,
-                  ),
-                  child: TextFormField(
-                    decoration: InputDecoration(hintText: 'Message'),
-                  ),
-                ),
-              ),
-              IconButton(
-                onPressed: () {},
-                icon: Icon(Icons.send, color: ColorTools.foreColor),
-                style: IconButton.styleFrom(
-                  backgroundColor: ColorTools.realBlue,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-
-
-
-class ChatListPage extends StatelessWidget {
-  const ChatListPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-
     return Scaffold(
       appBar: AppBar(
         title: Text('Messages',
             style: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 22,
-                color: cs.primary)),
+            )),
         actions: [
           IconButton(
               icon: Icon(Icons.edit_rounded, color: cs.primary),
@@ -99,8 +55,12 @@ class ChatListPage extends StatelessWidget {
   }
 }
 
+
+
+
+
 class _ChatTile extends StatelessWidget {
-  final Map<String, dynamic> chat;
+  final ProfModel chat;
   final VoidCallback onTap;
   const _ChatTile({required this.chat, required this.onTap});
 
@@ -108,7 +68,7 @@ class _ChatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final hasUnread = (chat['unread'] as int) > 0;
+    final hasUnread = (chat.unReadMessage) > 0;
 
     return InkWell(
       onTap: onTap,
@@ -119,10 +79,10 @@ class _ChatTile extends StatelessWidget {
             Stack(
               children: [
                 Avatar(
-                    text: chat['avatar'] as String,
-                    color: chat['avatarColor'] as Color,
+                    text: chat.name[0],
+                    color: chat.color,
                     size: 52),
-                if (chat['online'] == true)
+                if (chat.online == true)
                   Positioned(
                     right: 0,
                     bottom: 0,
@@ -150,14 +110,14 @@ class _ChatTile extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(chat['name'] as String,
+                      Text(chat.name,
                           style: TextStyle(
                               fontWeight: hasUnread
                                   ? FontWeight.w700
                                   : FontWeight.w500,
                               fontSize: 15,
                               color: cs.onSurface)),
-                      Text(chat['time'] as String,
+                      Text(chat.name[0],
                           style: TextStyle(
                               fontSize: 11,
                               color: hasUnread
@@ -172,7 +132,7 @@ class _ChatTile extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(chat['lastMessage'] as String,
+                        child: Text(chat.speciality,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -192,7 +152,7 @@ class _ChatTile extends StatelessWidget {
                           decoration: BoxDecoration(
                               color: cs.primary, shape: BoxShape.circle),
                           child: Center(
-                            child: Text('${chat['unread']}',
+                            child: Text('${chat.unReadMessage}',
                                 style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 11,

@@ -46,7 +46,7 @@ class BFormTheme{
         borderSide: BorderSide(color: Colors.red, width: 2.0),
       ),
       focusedErrorBorder: OutlineInputBorder(
-          // borderSide: BorderSide(color: Colors.red),
+          borderSide: BorderSide(color: ColorTools.primary),
           borderRadius: BorderRadius.circular(10.0)
       ),
 

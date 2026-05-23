@@ -13,6 +13,7 @@ final ThemeData lightTheme = ThemeData(
       brightness: Brightness.light,
       primary: ColorTools.primary,
       secondary: ColorTheme.accents,
+      onSurface: ColorTools.onSurface,
       surface: const Color(0xFFF8FBFF),
     ),
 

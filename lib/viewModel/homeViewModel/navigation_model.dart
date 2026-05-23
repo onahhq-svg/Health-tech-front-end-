@@ -1,14 +1,16 @@
 import 'package:flutter/widgets.dart';
 import 'package:leli/core/utils/widgets/custom_snackbar.dart';
-import 'package:leli/view/homeView/screens/account_view.dart';
+import 'package:leli/view/homeView/screens/profile_view.dart';
 import 'package:leli/view/homeView/screens/chat_screen.dart';
 import 'package:leli/view/homeView/screens/home_view.dart';
-import 'package:leli/view/homeView/screens/rate_screen.dart';
+import 'package:leli/view/homeView/screens/prof_details_view.dart';
 import 'package:leli/view/homeView/screens/prof_views.dart';
 
 class NavBarViewModel extends ChangeNotifier{
   int _selctedIndex = 0;
+  bool _showNavBar = true;
   int get selectedIndex => _selctedIndex;
+  bool get showNavBar => _showNavBar;
 
   void changePage(index){
     _selctedIndex = index;
@@ -27,16 +29,32 @@ class NavBarViewModel extends ChangeNotifier{
   }
 
   void showFab(){
-    _selctedIndex = 0;
+    _selctedIndex = 1;
     notifyListeners();
   }
+
+  void get toggleNav =>(bool show){
+    if(_showNavBar != show){
+      _showNavBar = show;
+    }
+    notifyListeners();
+  };
+
+  void showNav(){
+    _showNavBar = true;
+    notifyListeners();
+  }
+  void hideNav(){
+    _showNavBar = false;
+    notifyListeners();
+  }
+
 
   List<Widget> screens = [
     HomePage(),
     ProfessionalsViewPage(onChatStart: (Map<String, dynamic> chat){},),
-    // RateScreenView(),
     ChatScreenView(),
-    AccountView(),
+    ProfilePage(),
   ];
 
   DateTime? whenPressed;

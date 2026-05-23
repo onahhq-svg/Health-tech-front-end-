@@ -160,34 +160,38 @@ class _LoginInScreenState extends State<LoginInScreen> {
                           width: double.infinity,
                           height: 40,
                           child: MButton(
-                            color: ColorTools.defaultBtn,
                             textColor: Colors.black,
                             label: "Login",
                             loading: context.watch<LoaderHelper>().loading,
                             onPress: () {
                               FocusScope.of(context).unfocus();
-
-                              if (formKey.currentState!.validate() &&
-                                  pwdCtrl.text.isNotEmpty) {
-                                context.read<LoaderHelper>().runWithHelper(() {
-                                  Navigator.pushNamedAndRemoveUntil(
-                                    context,
-                                    AppRoutes.mainScreen,
+                              Navigator.pushNamedAndRemoveUntil(
+                                context,
+                                AppRoutes.mainScreen,
                                     (route) => false,
-                                  );
-                                  CustomSnackbar.successSnack(
-                                    context: context,
-                                    message: 'Login Successfully',
-                                  );
-                                });
-                              } else {
-                                  CustomSnackbar.errorSnack(
-                                    context,
-                                    'Filled all the required fields',
-                                  );
-                              }
-                              FocusScope.of(context).unfocus();
-                              // For testing purpose only
+                              );
+                              //
+                              // if (formKey.currentState!.validate() &&
+                              //     pwdCtrl.text.isNotEmpty) {
+                              //   context.read<LoaderHelper>().runWithHelper(() {
+                              //     Navigator.pushNamedAndRemoveUntil(
+                              //       context,
+                              //       AppRoutes.mainScreen,
+                              //       (route) => false,
+                              //     );
+                              //     CustomSnackbar.successSnack(
+                              //       context: context,
+                              //       message: 'Login Successfully',
+                              //     );
+                              //   });
+                              // } else {
+                              //     CustomSnackbar.errorSnack(
+                              //       context,
+                              //       'Filled all the required fields',
+                              //     );
+                              // }
+                              // FocusScope.of(context).unfocus();
+                              // // For testing purpose only
                             },
                           ),
                         ),

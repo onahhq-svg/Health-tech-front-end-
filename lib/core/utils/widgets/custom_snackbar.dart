@@ -12,7 +12,7 @@ class CustomSnackbar {
         dismissDirection: DismissDirection.startToEnd,
         behavior: SnackBarBehavior.floating,
 
-      margin: EdgeInsets.only(bottom: MediaQuery.of(context).size.height- 100, right: 16, left: 16),
+      margin: EdgeInsets.only(bottom: MediaQuery.of(context).size.height - 200, right: 16, left: 16),
       ),
     );
   }

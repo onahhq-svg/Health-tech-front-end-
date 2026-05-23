@@ -1,11 +1,12 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:leli/data/models/prof_model.dart';
 import 'package:leli/view/homeView/widgets/post_card.dart';
 import 'package:leli/view/homeView/widgets/shared_widget.dart';
 
 class ChatDetailPage extends StatefulWidget {
-  final Map<String, dynamic> chat;
+  final ProfModel chat;
   const ChatDetailPage({super.key, required this.chat});
   @override
   State<ChatDetailPage> createState() => _ChatDetailPageState();
@@ -53,20 +54,20 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
         title: Row(
           children: [
             Avatar(
-                text: chat['avatar'] as String,
-                color: chat['avatarColor'] as Color,
+                text: chat.name[0],
+                color: chat.color,
                 size: 38),
             const SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(chat['name'] as String,
+                Text(chat.name,
                     style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: cs.onSurface)),
                 Text(
-                    chat['online'] == true ? '🟢 Online' : '⚫ Offline',
+                    chat.online == true ? '🟢 Online' : '⚫ Offline',
                     style: TextStyle(
                         fontSize: 11,
                         color: cs.onSurface.withOpacity(0.5))),

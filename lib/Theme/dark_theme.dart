@@ -13,9 +13,10 @@ final ThemeData darkTheme = ThemeData(
     colorScheme: ColorScheme.fromSeed(
         seedColor: ColorTools.primary,
         brightness: Brightness.dark,
-        primary: ColorTools.primaryGrey,
+        primary: ColorTools.primary,
         secondary: const Color(0xFF90CAF9),
         surface: const Color(0xFF0A1628),
+      onSurface: ColorTools.surface
     ),
     // useMaterial3: 3,
     primaryColor: ColorTools.defaultBtn,

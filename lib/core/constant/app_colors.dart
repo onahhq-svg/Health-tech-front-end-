@@ -11,8 +11,8 @@ class ColorTools {
   static const Color buttonHover = Color(0xFF4DA3E6);
 
   ///Testing
-  static const Color onSurface = Color(0xFF4DA3E6);
-  static const Color surface = Color(0xFF216091);
+  static const Color onSurface = Color(0xFF02172D);
+  static const Color surface = Color(0xFFE2F1FD);
   static const Color cardLight = Color(0xFFDEEDFA);
   static const Color cardDark = Color(0xFF666869);
 
